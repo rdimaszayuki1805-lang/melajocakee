@@ -1,30 +1,28 @@
 import { useState } from 'react'
+
 import {
   motion,
   useReducedMotion,
-  useMotionValue,
-  useSpring,
 } from 'framer-motion'
 
 import {
   ArrowRight,
   ArrowUpRight,
-  Camera as Instagram,
+  Camera,
   Gift,
-  Heart,
   Leaf,
   MapPin,
   Menu,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
   Sparkles,
+  Star,
   X,
+  CheckCircle,
 } from 'lucide-react'
 
-import VirtualHost from './VirtualHost.jsx'
 import Kemojo3D from './Kemojo3D.jsx'
+import VirtualHost from './VirtualHost.jsx'
 
 import logo from './images/logomelajo.png'
 import kemojoImg from './images/kemojo 1.jpeg'
@@ -35,11 +33,11 @@ import bolgulImg from './images/bolgul 5.jpeg'
 
 import './App.css'
 
-// ======================================
-// KONFIGURASI MELAJO CAKE
-// ======================================
+// ==========================================
+// KONFIGURASI WEBSITE
+// ==========================================
 
-// Masukkan nomor WhatsApp asli Melajo Cake
+// Masukkan kembali nomor WhatsApp asli
 const WHATSAPP_NUMBER = ''
 
 const ADDRESS =
@@ -54,28 +52,28 @@ const MAP_EMBED =
   encodeURIComponent(ADDRESS) +
   '&z=15&output=embed'
 
-// ======================================
+// ==========================================
 // DATA PRODUK
-// ======================================
+// ==========================================
 
 const products = [
   {
     id: 1,
     name: 'Bolu Kemojo',
-    category: 'Signature',
+    category: 'Signature Collection',
     price: 45000,
     image: kemojoImg,
     description:
-      'Kue khas Riau dengan aroma pandan dan tekstur lembut, cocok untuk oleh-oleh maupun sajian keluarga.',
+      'Kue tradisional khas Riau dengan aroma pandan dan cita rasa manis gurih yang istimewa.',
   },
   {
     id: 2,
     name: 'Kue Talam',
-    category: 'Traditional',
+    category: 'Traditional Collection',
     price: 25000,
     image: talamImg,
     description:
-      'Kue talam dengan tampilan cantik dan rasa manis gurih yang lembut di setiap lapisan.',
+      'Perpaduan rasa manis dan gurih dalam setiap lapisan kue yang lembut.',
   },
   {
     id: 3,
@@ -84,7 +82,7 @@ const products = [
     price: 30000,
     image: pieImg,
     description:
-      'Pie manis dengan tampilan menarik dan rasa yang cocok untuk teman santai bersama keluarga.',
+      'Sajian pie dengan cita rasa manis untuk menemani berbagai momen istimewa.',
   },
   {
     id: 4,
@@ -93,46 +91,103 @@ const products = [
     price: 40000,
     image: brImg,
     description:
-      'Pilihan bolu dengan tampilan elegan dan rasa lembut, cocok untuk berbagai acara spesial.',
+      'Pilihan bolu lembut dengan tampilan menarik untuk berbagai acara.',
   },
   {
     id: 5,
     name: 'Bolu Gulung',
-    category: 'Favorite',
+    category: 'Favorite Collection',
     price: 35000,
     image: bolgulImg,
     description:
-      'Bolu gulung lembut dengan tampilan cantik dan cita rasa yang disukai banyak orang.',
+      'Bolu gulung dengan tekstur lembut yang cocok dinikmati bersama keluarga.',
   },
 ]
 
-// ======================================
+// ==========================================
 // NAVIGASI
-// ======================================
+// ==========================================
 
 const navigation = [
   { label: 'Beranda', href: '#beranda' },
-  { label: 'Tentang', href: '#tentang' },
+  { label: 'Keunggulan', href: '#tentang' },
   { label: 'Menu', href: '#menu' },
-  { label: 'Pemesanan', href: '#pemesanan' },
+  { label: 'Testimoni', href: '#testimoni' },
   { label: 'Lokasi', href: '#lokasi' },
-  { label: 'Kontak', href: '#kontak' },
 ]
 
-// ======================================
-// FORMAT RUPIAH
-// ======================================
+// ==========================================
+// BUKTI CEPAT
+// ==========================================
 
-const rupiah = (number) =>
+const highlights = [
+  {
+    value: '05',
+    title: 'Pilihan Menu',
+    description: 'Beragam sajian istimewa',
+  },
+  {
+    value: 'Riau',
+    title: 'Cita Rasa Lokal',
+    description: 'Terinspirasi kuliner Melayu',
+  },
+  {
+    value: 'WA',
+    title: 'Pemesanan Mudah',
+    description: 'Langsung melalui WhatsApp',
+  },
+]
+
+// ==========================================
+// KEUNGGULAN
+// ==========================================
+
+const benefits = [
+  {
+    icon: Leaf,
+    title: 'Cita Rasa Autentik',
+    description:
+      'Menghadirkan cita rasa kuliner khas Melayu yang menjadi bagian dari kekayaan kuliner Riau.',
+  },
+  {
+    icon: Gift,
+    title: 'Sajian untuk Setiap Momen',
+    description:
+      'Pilihan kue untuk keluarga, hantaran, oleh-oleh, maupun berbagai acara istimewa.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Pemesanan Praktis',
+    description:
+      'Pilih menu favorit dan lakukan pemesanan dengan mudah melalui WhatsApp.',
+  },
+]
+
+// ==========================================
+// DATA TESTIMONI
+// ==========================================
+
+// Masukkan testimoni asli pelanggan di sini.
+// Contoh format:
+// { name: 'Nama pelanggan', rating: 5,
+//   message: 'Isi ulasan asli pelanggan' }
+
+const testimonials = []
+
+// ==========================================
+// FORMAT RUPIAH
+// ==========================================
+
+const rupiah = (value) =>
   new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
     maximumFractionDigits: 0,
-  }).format(number)
+  }).format(value)
 
-// ======================================
-// SCROLL ANIMATION
-// ======================================
+// ==========================================
+// ANIMASI SCROLL
+// ==========================================
 
 function Reveal({
   children,
@@ -147,7 +202,7 @@ function Reveal({
       initial={
         reducedMotion
           ? false
-          : { opacity: 0, y: 25 }
+          : { opacity: 0, y: 24 }
       }
       whileInView={{
         opacity: 1,
@@ -155,10 +210,10 @@ function Reveal({
       }}
       viewport={{
         once: true,
-        amount: 0.15,
+        amount: 0.1,
       }}
       transition={{
-        duration: reducedMotion ? 0 : 0.7,
+        duration: reducedMotion ? 0 : 0.65,
         delay: reducedMotion ? 0 : delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -168,87 +223,22 @@ function Reveal({
   )
 }
 
-// ======================================
-// SMOOTH 3D TILT
-// ======================================
-
-function TiltCard({
-  children,
-  className = '',
-}) {
-  const reducedMotion = useReducedMotion()
-
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-
-  const rotateX = useSpring(mouseY, {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.8,
-  })
-
-  const rotateY = useSpring(mouseX, {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.8,
-  })
-
-  function handleMove(event) {
-    if (
-      reducedMotion ||
-      event.pointerType !== 'mouse'
-    ) {
-      return
-    }
-
-    const rect =
-      event.currentTarget.getBoundingClientRect()
-
-    const x =
-      (event.clientX - rect.left) / rect.width
-
-    const y =
-      (event.clientY - rect.top) / rect.height
-
-    mouseX.set((x - 0.5) * 10)
-    mouseY.set((0.5 - y) * 10)
-  }
-
-  function resetMotion() {
-    mouseX.set(0)
-    mouseY.set(0)
-  }
-
-  return (
-    <div
-      className={`tilt-wrapper ${className}`}
-      onPointerMove={handleMove}
-      onPointerLeave={resetMotion}
-      onPointerCancel={resetMotion}
-    >
-      <motion.div
-        className="tilt-inner"
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  )
-}
-
-// ======================================
-// MAIN APPLICATION
-// ======================================
+// ==========================================
+// MAIN APP
+// ==========================================
 
 function App() {
-  const [mobileMenu, setMobileMenu] = useState(false)
-  const [selectedProduct, setSelectedProduct] = useState(1)
-  const [quantity, setQuantity] = useState(1)
-  const [method, setMethod] = useState('Ambil sendiri')
+  const [mobileMenu, setMobileMenu] =
+    useState(false)
+
+  const [selectedProduct, setSelectedProduct] =
+    useState(1)
+
+  const [quantity, setQuantity] =
+    useState(1)
+
+  const [method, setMethod] =
+    useState('Ambil sendiri')
 
   const reducedMotion = useReducedMotion()
 
@@ -267,10 +257,6 @@ function App() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-')
 
-  // ======================================
-  // PILIH PRODUK
-  // ======================================
-
   function chooseProduct(id) {
     setSelectedProduct(id)
     setQuantity(1)
@@ -282,15 +268,9 @@ function App() {
       })
   }
 
-  // ======================================
-  // WHATSAPP
-  // ======================================
-
   function openWhatsApp(message) {
     if (!/^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER)) {
-      alert(
-        'Nomor WhatsApp Melajo Cake belum dikonfigurasi.'
-      )
+      alert('Nomor WhatsApp belum dikonfigurasi.')
       return
     }
 
@@ -305,46 +285,53 @@ function App() {
     )
   }
 
-  // ======================================
-  // SUBMIT PEMESANAN
-  // ======================================
-
   function submitOrder(event) {
     event.preventDefault()
 
-    const form = new FormData(event.currentTarget)
+    const form = new FormData(
+      event.currentTarget
+    )
 
-    const phone = String(
-      form.get('telepon') || ''
-    ).trim()
+    const name =
+      String(form.get('nama') || '').trim()
+
+    const phone =
+      String(form.get('telepon') || '').trim()
+
+    if (!name) {
+      alert('Silakan masukkan nama lengkap.')
+      return
+    }
 
     if (!/^\+?\d{9,15}$/.test(phone)) {
-      alert(
-        'Silakan masukkan nomor WhatsApp yang valid.'
-      )
+      alert('Nomor WhatsApp tidak valid.')
       return
     }
 
     const message = [
       '*PEMESANAN MELAJO CAKE*',
       '',
-      'Halo Melajo Cake, saya ingin melakukan pemesanan.',
+      'Halo Melajo Cake, saya ingin memesan.',
       '',
       '*DATA PELANGGAN*',
-      `Nama: ${form.get('nama')}`,
+      `Nama: ${name}`,
       `WhatsApp: ${phone}`,
       '',
       '*DETAIL PESANAN*',
       `Produk: ${product.name}`,
-      `Harga satuan: ${rupiah(product.price)}`,
       `Jumlah: ${quantity}`,
+      `Harga satuan: ${rupiah(product.price)}`,
       `Estimasi total: ${rupiah(total)}`,
       `Tanggal: ${form.get('tanggal')}`,
       `Metode: ${method}`,
-      `Alamat: ${form.get('alamat') || '-'}`,
+      `Alamat: ${
+        method === 'Pengantaran'
+          ? form.get('alamat')
+          : ADDRESS
+      }`,
       `Catatan: ${form.get('catatan') || '-'}`,
       '',
-      'Mohon konfirmasi pesanan saya.',
+      'Mohon konfirmasi ketersediaan dan harga akhir.',
       'Terima kasih.',
     ].join('\n')
 
@@ -353,10 +340,9 @@ function App() {
 
   return (
     <>
-
-      {/* ==================================
-          HEADER
-      ================================== */}
+      {/* =================================
+          01. NAVIGATION
+      ================================= */}
 
       <header className="navbar">
 
@@ -373,9 +359,7 @@ function App() {
 
               <span>Melajo Cake</span>
 
-              <small>
-                WARISAN RASA MELAYU
-              </small>
+              <small>WARISAN RASA MELAYU</small>
 
             </div>
 
@@ -390,6 +374,7 @@ function App() {
           >
 
             {navigation.map((item) => (
+
               <a
                 key={item.href}
                 href={item.href}
@@ -397,6 +382,7 @@ function App() {
               >
                 {item.label}
               </a>
+
             ))}
 
           </nav>
@@ -406,14 +392,16 @@ function App() {
             className="btn btn-gold nav-order"
           >
             <ShoppingBag size={17} />
-            Pesan
+            Pesan Sekarang
           </a>
 
           <button
             type="button"
             className="mobile-toggle"
-            onClick={() => setMobileMenu(!mobileMenu)}
-            aria-label="Buka atau tutup navigasi"
+            onClick={() =>
+              setMobileMenu(!mobileMenu)
+            }
+            aria-label="Buka navigasi"
             aria-expanded={mobileMenu}
           >
 
@@ -427,9 +415,9 @@ function App() {
 
       <main>
 
-        {/* ==================================
-            HERO
-        ================================== */}
+        {/* =================================
+            02. HERO — 3D DIPERTAHANKAN
+        ================================= */}
 
         <section
           id="beranda"
@@ -437,7 +425,6 @@ function App() {
         >
 
           <div className="hero-blur hero-blur-one" />
-
           <div className="hero-blur hero-blur-two" />
 
           <div className="container hero-v2-grid">
@@ -448,7 +435,7 @@ function App() {
 
                 <Sparkles size={14} />
 
-                KHAS RIAU • PREMIUM TRADITIONAL CAKE
+                AUTHENTIC TASTE OF RIAU
 
               </div>
 
@@ -463,231 +450,175 @@ function App() {
               </h1>
 
               <p>
-                Melajo Cake menghadirkan Bolu Kemojo
-                dan aneka kue pilihan dengan tampilan
-                elegan, rasa khas, dan nuansa Melayu
-                yang hangat.
+                Rasakan kehangatan cita rasa Melayu
+                melalui Bolu Kemojo khas Riau dan
+                berbagai pilihan kue istimewa
+                dari Melajo Cake.
               </p>
 
               <div className="hero-v2-actions">
 
                 <a
-                  href="#menu"
+                  href="#pemesanan"
                   className="btn btn-gold"
                 >
-                  Lihat Menu
+
+                  Pesan Sekarang
                   <ArrowUpRight size={18} />
+
                 </a>
 
                 <a
-                  href="#pemesanan"
+                  href="#menu"
                   className="btn btn-soft"
                 >
-                  Pesan Sekarang
+
+                  Jelajahi Menu
                   <ArrowRight size={18} />
+
                 </a>
 
               </div>
 
-              <div className="hero-v2-meta">
+              <div className="hero-store-label">
 
-                <div className="meta-item">
+                <MapPin size={17} />
 
-                  <Leaf size={18} />
-
-                  <span>Khas Riau</span>
-
-                </div>
-
-                <div className="meta-item">
-
-                  <Gift size={18} />
-
-                  <span>
-                    Cocok untuk oleh-oleh
-                  </span>
-
-                </div>
-
-                <div className="meta-item">
-
-                  <Heart size={18} />
-
-                  <span>
-                    Dibuat dengan cita rasa rumahan
-                  </span>
-
-                </div>
+                Pangkalan Kerinci, Riau
 
               </div>
 
             </Reveal>
 
-            {/* HERO VISUAL */}
+            {/* Jangan hapus komponen 3D ini */}
 
-            <Reveal
-              className="hero-v2-visual"
-              delay={0.15}
-            >
+            <div className="hero-v2-visual">
 
-              <TiltCard className="hero-product-stage">
+              <Kemojo3D
+                products={products}
+                onOrder={chooseProduct}
+              />
 
-                <div className="hero-product-card">
-
-                  <div className="hero-product-ring" />
-
-                  <img
-                    src={kemojoImg}
-                    alt="Bolu Kemojo Melajo Cake"
-                    draggable={false}
-                  />
-
-                </div>
-
-              </TiltCard>
-
-              <motion.div
-                className="floating-chip chip-one"
-                animate={
-                  reducedMotion
-                    ? { y: 0 }
-                    : { y: [0, -8, 0] }
-                }
-                transition={{
-                  duration: 5,
-                  repeat: reducedMotion ? 0 : Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-
-                <small>Signature</small>
-
-                <strong>Bolu Kemojo</strong>
-
-              </motion.div>
-
-              <motion.div
-                className="floating-chip chip-two"
-                animate={
-                  reducedMotion
-                    ? { y: 0 }
-                    : { y: [0, -10, 0] }
-                }
-                transition={{
-                  duration: 5.5,
-                  repeat: reducedMotion ? 0 : Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-
-                <small>Best Choice</small>
-
-                <strong>Oleh-oleh Riau</strong>
-
-              </motion.div>
-
-              <motion.div
-                className="floating-chip chip-three"
-                animate={
-                  reducedMotion
-                    ? { y: 0 }
-                    : { y: [0, -7, 0] }
-                }
-                transition={{
-                  duration: 4.8,
-                  repeat: reducedMotion ? 0 : Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-
-                <small>Traditional</small>
-
-                <strong>Cita Rasa Melayu</strong>
-
-              </motion.div>
-
-            </Reveal>
+            </div>
 
           </div>
 
         </section>
 
-        {/* ==================================
-            TENTANG KAMI
-        ================================== */}
+        {/* =================================
+            03. QUICK HIGHLIGHTS
+        ================================= */}
+
+        <section className="quick-proof">
+
+          <div className="container proof-grid">
+
+            {highlights.map((item, index) => (
+
+              <Reveal
+                key={item.title}
+                className="proof-item"
+                delay={index * 0.1}
+              >
+
+                <strong>
+                  {item.value}
+                </strong>
+
+                <h3>
+                  {item.title}
+                </h3>
+
+                <p>
+                  {item.description}
+                </p>
+
+              </Reveal>
+
+            ))}
+
+          </div>
+
+        </section>
+
+        {/* =================================
+            04. BENEFITS
+        ================================= */}
 
         <section
           id="tentang"
-          className="section about"
+          className="section benefits-section"
         >
 
-          <div className="container about-grid">
+          <div className="container">
 
-            <Reveal className="about-image">
-
-              <img
-                src={kemojoImg}
-                alt="Bolu Kemojo tradisional"
-                loading="lazy"
-              />
-
-              <div className="about-stamp">
-
-                <img
-                  src={logo}
-                  alt="Melajo Cake"
-                />
-
-              </div>
-
-            </Reveal>
-
-            <Reveal className="about-content">
+            <Reveal className="section-heading">
 
               <span className="section-label">
-                TENTANG KAMI
+                WHY MELAJO CAKE
               </span>
 
               <h2>
-
-                Cita rasa tradisional,
-
-                <em> tampil lebih elegan.</em>
-
+                Mengapa Memilih Melajo Cake?
               </h2>
 
               <p>
-                Melajo Cake hadir untuk membawa
-                sajian khas Melayu menjadi lebih
-                menarik, modern, dan tetap
-                mempertahankan keaslian rasa.
-              </p>
-
-              <p>
-                Bolu Kemojo merupakan salah satu
-                kuliner tradisional khas Riau yang
-                dikenal dengan bentuk menyerupai
-                bunga kamboja, aroma pandan,
-                serta cita rasa manis dan gurih.
-              </p>
-
-              <p>
-                Kami menghadirkan Bolu Kemojo dan
-                aneka kue pilihan dengan tampilan
-                cantik, cocok untuk keluarga,
-                acara spesial, maupun oleh-oleh
-                khas Riau.
+                Lebih dari sekadar kue, kami hadir
+                untuk menemani setiap momen
+                kebersamaanmu.
               </p>
 
             </Reveal>
+
+            <div className="benefits-grid">
+
+              {benefits.map((item, index) => {
+
+                const Icon = item.icon
+
+                return (
+
+                  <Reveal
+                    key={item.title}
+                    delay={index * 0.12}
+                  >
+
+                    <motion.article
+                      className="benefit-card"
+                      whileHover={
+                        reducedMotion
+                          ? {}
+                          : { y: -7 }
+                      }
+                    >
+
+                      <div className="benefit-icon">
+
+                        <Icon size={30} />
+
+                      </div>
+
+                      <h3>{item.title}</h3>
+
+                      <p>{item.description}</p>
+
+                    </motion.article>
+
+                  </Reveal>
+
+                )
+
+              })}
+
+            </div>
 
           </div>
 
         </section>
 
-        {/* ==================================
-            MENU PRODUK
-        ================================== */}
+        {/* =================================
+            05. PRODUCT CATALOG
+        ================================= */}
 
         <section
           id="menu"
@@ -699,7 +630,7 @@ function App() {
             <Reveal className="section-heading">
 
               <span className="section-label">
-                MENU PILIHAN
+                OUR SIGNATURE COLLECTION
               </span>
 
               <h2>
@@ -707,9 +638,8 @@ function App() {
               </h2>
 
               <p>
-                Temukan berbagai pilihan kue
-                dengan cita rasa istimewa untuk
-                menemani setiap momen kebersamaan.
+                Temukan pilihan rasa favoritmu
+                untuk setiap momen istimewa.
               </p>
 
             </Reveal>
@@ -720,71 +650,70 @@ function App() {
 
                 <Reveal
                   key={item.id}
+                  className="product-reveal"
                   delay={index * 0.08}
                 >
 
-                  <TiltCard className="product-tilt">
+                  <article className="product-card">
 
-                    <article className="product-card">
+                    <div className="product-image">
 
-                      <div className="product-image">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        loading="lazy"
+                      />
 
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          loading="lazy"
-                        />
+                      {item.id === 1 && (
 
-                        {item.id === 1 && (
+                        <span className="product-badge">
+                          Signature
+                        </span>
 
-                          <span className="product-badge">
-                            Signature
-                          </span>
+                      )}
 
-                        )}
+                    </div>
 
-                      </div>
+                    <div className="product-info">
 
-                      <div className="product-info">
+                      <small>
+                        {item.category}
+                      </small>
 
-                        <small>
-                          {item.category}
-                        </small>
+                      <h3>
+                        {item.name}
+                      </h3>
 
-                        <h3>
-                          {item.name}
-                        </h3>
+                      <p>
+                        {item.description}
+                      </p>
 
-                        <p>
-                          {item.description}
-                        </p>
+                      <div className="product-bottom">
 
-                        <div className="product-bottom">
+                        <strong>
+                          {rupiah(item.price)}
+                        </strong>
 
-                          <strong>
-                            {rupiah(item.price)}
-                          </strong>
+                        <button
+                          type="button"
+                          className="product-order"
+                          onClick={() =>
+                            chooseProduct(item.id)
+                          }
+                          aria-label={
+                            `Pesan ${item.name}`
+                          }
+                        >
 
-                          <button
-                            type="button"
-                            className="product-order"
-                            onClick={() =>
-                              chooseProduct(item.id)
-                            }
-                            aria-label={`Pesan ${item.name}`}
-                          >
+                          <ArrowUpRight size={22} />
 
-                            <ArrowUpRight size={22} />
-
-                          </button>
-
-                        </div>
+                        </button>
 
                       </div>
 
-                    </article>
+                    </div>
 
-                  </TiltCard>
+                  </article>
 
                 </Reveal>
 
@@ -796,9 +725,144 @@ function App() {
 
         </section>
 
-        {/* ==================================
-            PEMESANAN
-        ================================== */}
+        {/* =================================
+            06. TESTIMONIALS
+        ================================= */}
+
+        <section
+          id="testimoni"
+          className="section testimonial-section"
+        >
+
+          <div className="container">
+
+            <Reveal className="section-heading">
+
+              <span className="section-label">
+                CUSTOMER STORIES
+              </span>
+
+              <h2>
+                Apa Kata Pelanggan?
+              </h2>
+
+              <p>
+                Cerita dan pengalaman pelanggan
+                bersama Melajo Cake.
+              </p>
+
+            </Reveal>
+
+            <div className="testimonial-grid">
+
+              {testimonials.length > 0
+
+                ? testimonials.map((item, index) => (
+
+                    <Reveal
+                      key={index}
+                      delay={index * 0.1}
+                    >
+
+                      <article className="testimonial-card">
+
+                        <div className="testimonial-stars">
+
+                          {Array.from({
+                            length: 5,
+                          }).map((_, i) => (
+
+                            <Star
+                              key={i}
+                              size={18}
+                              fill={
+                                i < item.rating
+                                  ? 'currentColor'
+                                  : 'none'
+                              }
+                            />
+
+                          ))}
+
+                        </div>
+
+                        <p>
+                          “{item.message}”
+                        </p>
+
+                        <div className="testimonial-person">
+
+                          <div className="testimonial-avatar">
+
+                            {item.name.charAt(0)}
+
+                          </div>
+
+                          <div>
+
+                            <strong>
+                              {item.name}
+                            </strong>
+
+                            <small>
+                              Pelanggan Melajo
+                            </small>
+
+                          </div>
+
+                        </div>
+
+                      </article>
+
+                    </Reveal>
+
+                  ))
+
+                : (
+
+                    <div className="testimonial-empty">
+
+                      <MessageCircle size={30} />
+
+                      <h3>
+                        Bagikan Pengalamanmu
+                      </h3>
+
+                      <p>
+                        Sudah mencoba Melajo Cake?
+                        Kami senang mendengar
+                        pengalamanmu.
+                      </p>
+
+                      <button
+                        type="button"
+                        className="btn btn-green"
+                        onClick={() =>
+                          openWhatsApp(
+                            'Halo Melajo Cake, saya ingin memberikan ulasan.'
+                          )
+                        }
+                      >
+
+                        Kirim Ulasan
+
+                        <ArrowRight size={17} />
+
+                      </button>
+
+                    </div>
+
+                  )}
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* =================================
+            07. SHORT ORDER FORM
+        ================================= */}
 
         <section
           id="pemesanan"
@@ -810,7 +874,7 @@ function App() {
             <Reveal className="section-heading">
 
               <span className="section-label">
-                PEMESANAN
+                MAKE YOUR ORDER
               </span>
 
               <h2>
@@ -818,303 +882,257 @@ function App() {
               </h2>
 
               <p>
-                Isi formulir berikut, lalu pesanan
-                otomatis diarahkan ke WhatsApp.
+                Isi formulir singkat dan lanjutkan
+                pemesanan melalui WhatsApp.
               </p>
 
             </Reveal>
 
-            <div className="order-layout">
+            <Reveal className="compact-order">
 
-              {/* RINGKASAN PESANAN */}
+              <form
+                className="compact-order-form"
+                onSubmit={submitOrder}
+              >
 
-              <Reveal className="order-summary">
+                <div className="compact-order-header">
 
-                <span className="section-label">
-                  PILIHAN KAMU
-                </span>
+                  <div className="compact-order-icon">
 
-                <img
-                  className="summary-image"
-                  src={product.image}
-                  alt={product.name}
-                />
+                    <ShoppingBag size={25} />
 
-                <h3>{product.name}</h3>
-
-                <p>{product.description}</p>
-
-                <div className="summary-row">
-
-                  <span>Harga satuan</span>
-
-                  <strong>
-                    {rupiah(product.price)}
-                  </strong>
-
-                </div>
-
-                <div className="summary-row">
-
-                  <span>Jumlah</span>
-
-                  <strong>{quantity}</strong>
-
-                </div>
-
-                <div className="summary-total">
-
-                  <span>Estimasi Total</span>
-
-                  <strong>{rupiah(total)}</strong>
-
-                </div>
-
-                <small>
-                  Belum termasuk ongkir bila
-                  menggunakan pengantaran.
-                </small>
-
-              </Reveal>
-
-              {/* FORM PEMESANAN */}
-
-              <Reveal className="order-form-wrapper">
-
-                <form
-                  className="order-form"
-                  onSubmit={submitOrder}
-                >
+                  </div>
 
                   <h3>Form Pemesanan</h3>
 
-                  <div className="form-grid">
+                  <p>
+                    Lengkapi informasi berikut.
+                  </p>
 
-                    <label>
+                </div>
 
-                      Nama lengkap
+                <label>
 
-                      <input
-                        name="nama"
-                        type="text"
-                        placeholder="Nama kamu"
-                        required
-                      />
+                  Nama lengkap
 
-                    </label>
+                  <input
+                    type="text"
+                    name="nama"
+                    placeholder="Masukkan nama kamu"
+                    required
+                  />
 
-                    <label>
+                </label>
 
-                      Nomor WhatsApp
+                <label>
 
-                      <input
-                        name="telepon"
-                        type="tel"
-                        placeholder="08xxxxxxxxxx"
-                        inputMode="tel"
-                        required
-                      />
+                  Nomor WhatsApp
 
-                    </label>
+                  <input
+                    type="tel"
+                    name="telepon"
+                    placeholder="08xxxxxxxxxx"
+                    inputMode="tel"
+                    required
+                  />
 
-                  </div>
+                </label>
+
+                <label>
+
+                  Pilih menu
+
+                  <select
+                    value={selectedProduct}
+                    onChange={(event) =>
+                      setSelectedProduct(
+                        Number(event.target.value)
+                      )
+                    }
+                  >
+
+                    {products.map((item) => (
+
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+
+                        {item.name} — {rupiah(item.price)}
+
+                      </option>
+
+                    ))}
+
+                  </select>
+
+                </label>
+
+                <div className="form-grid">
 
                   <label>
 
-                    Pilih produk
+                    Jumlah pesanan
 
-                    <select
-                      value={selectedProduct}
+                    <input
+                      type="number"
+                      min="1"
+                      max="100"
+                      value={quantity}
                       onChange={(event) =>
-                        setSelectedProduct(
-                          Number(event.target.value)
+                        setQuantity(
+                          event.target.value === ''
+                            ? ''
+                            : Number(event.target.value)
                         )
                       }
-                    >
-
-                      {products.map((item) => (
-
-                        <option
-                          key={item.id}
-                          value={item.id}
-                        >
-
-                          {item.name} — {rupiah(item.price)}
-
-                        </option>
-
-                      ))}
-
-                    </select>
-
-                  </label>
-
-                  <div className="form-grid">
-
-                    <div>
-
-                      <label>
-                        Jumlah pesanan
-                      </label>
-
-                      <div className="quantity-control">
-
-                        <button
-                          type="button"
-                          disabled={quantity <= 1}
-                          aria-label="Kurangi jumlah pesanan"
-                          onClick={() =>
-                            setQuantity((value) =>
-                              Math.max(1, value - 1)
-                            )
-                          }
-                        >
-
-                          <Minus size={18} />
-
-                        </button>
-
-                        <span>{quantity}</span>
-
-                        <button
-                          type="button"
-                          disabled={quantity >= 100}
-                          aria-label="Tambah jumlah pesanan"
-                          onClick={() =>
-                            setQuantity((value) =>
-                              Math.min(100, value + 1)
-                            )
-                          }
-                        >
-
-                          <Plus size={18} />
-
-                        </button>
-
-                      </div>
-
-                    </div>
-
-                    <label>
-
-                      Tanggal pesanan
-
-                      <input
-                        type="date"
-                        name="tanggal"
-                        min={minDate}
-                        required
-                      />
-
-                    </label>
-
-                  </div>
-
-                  <label>
-
-                    Metode pengambilan
-
-                    <select
-                      value={method}
-                      onChange={(event) =>
-                        setMethod(event.target.value)
-                      }
-                    >
-
-                      <option>
-                        Ambil sendiri
-                      </option>
-
-                      <option>
-                        Pengantaran
-                      </option>
-
-                    </select>
-
-                  </label>
-
-                  {method === 'Ambil sendiri' && (
-
-                    <div className="pickup-information">
-
-                      <MapPin size={19} />
-
-                      <div>
-
-                        <strong>
-                          Lokasi pengambilan
-                        </strong>
-
-                        <p>{ADDRESS}</p>
-
-                        <a
-                          href={MAPS_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Lihat Google Maps
-                          <ArrowUpRight size={14} />
-                        </a>
-
-                      </div>
-
-                    </div>
-
-                  )}
-
-                  {method === 'Pengantaran' && (
-
-                    <label>
-
-                      Alamat pengantaran
-
-                      <textarea
-                        name="alamat"
-                        rows={3}
-                        placeholder="Masukkan alamat lengkap"
-                        required
-                      />
-
-                    </label>
-
-                  )}
-
-                  <label>
-
-                    Catatan tambahan
-
-                    <textarea
-                      name="catatan"
-                      rows={3}
-                      placeholder="Contoh: untuk acara keluarga"
+                      required
                     />
 
                   </label>
 
-                  <button
-                    type="submit"
-                    className="btn submit-button"
+                  <label>
+
+                    Tanggal pesanan
+
+                    <input
+                      type="date"
+                      name="tanggal"
+                      min={minDate}
+                      required
+                    />
+
+                  </label>
+
+                </div>
+
+                <label>
+
+                  Metode pengambilan
+
+                  <select
+                    value={method}
+                    onChange={(event) =>
+                      setMethod(event.target.value)
+                    }
                   >
 
-                    <MessageCircle size={20} />
+                    <option>
+                      Ambil sendiri
+                    </option>
 
-                    Lanjutkan ke WhatsApp
+                    <option>
+                      Pengantaran
+                    </option>
 
-                  </button>
+                  </select>
 
-                </form>
+                </label>
 
-              </Reveal>
+                {method === 'Pengantaran' && (
 
-            </div>
+                  <label>
+
+                    Alamat pengantaran
+
+                    <textarea
+                      name="alamat"
+                      rows={3}
+                      placeholder="Alamat lengkap"
+                      required
+                    />
+
+                  </label>
+
+                )}
+
+                {method === 'Ambil sendiri' && (
+
+                  <div className="compact-pickup">
+
+                    <MapPin size={18} />
+
+                    <a
+                      href={MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {ADDRESS}
+                    </a>
+
+                  </div>
+
+                )}
+
+                <label>
+
+                  Catatan tambahan (opsional)
+
+                  <textarea
+                    name="catatan"
+                    rows={2}
+                    placeholder="Permintaan tambahan"
+                  />
+
+                </label>
+
+                <div className="compact-total">
+
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                  />
+
+                  <div>
+
+                    <span>
+                      Estimasi Total
+                    </span>
+
+                    <strong>
+                      {rupiah(total)}
+                    </strong>
+
+                    <small>
+                      Belum termasuk ongkir
+                    </small>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn submit-button"
+                >
+
+                  <MessageCircle size={20} />
+
+                  Pesan melalui WhatsApp
+
+                  <ArrowRight size={17} />
+
+                </button>
+
+                <div className="compact-form-note">
+
+                  <CheckCircle size={15} />
+
+                  Pesanan dikonfirmasi melalui WhatsApp.
+
+                </div>
+
+              </form>
+
+            </Reveal>
 
           </div>
 
         </section>
 
-        {/* ==================================
-            LOKASI TOKO
-        ================================== */}
+        {/* =================================
+            08. STORE LOCATION
+        ================================= */}
 
         <section
           id="lokasi"
@@ -1130,12 +1148,12 @@ function App() {
               </span>
 
               <h2>
-                Temukan Kami Lebih Dekat.
+                Temukan Kami Lebih Dekat
               </h2>
 
               <p>
-                Kunjungi Melajo Cake dan nikmati
-                kelezatan kuliner khas Riau.
+                Kunjungi Melajo Cake di
+                Pangkalan Kerinci.
               </p>
 
             </Reveal>
@@ -1158,24 +1176,12 @@ function App() {
 
                 <p>{ADDRESS}</p>
 
-                <div className="store-description">
-
-                  <p>
-                    Temukan berbagai pilihan kue
-                    tradisional Melajo Cake di
-                    Pangkalan Kerinci, Pelalawan.
-                  </p>
-
-                </div>
-
                 <a
                   href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"
                 >
-
-                  <MapPin size={18} />
 
                   Buka Google Maps
 
@@ -1190,9 +1196,6 @@ function App() {
                 <iframe
                   title="Peta lokasi Melajo Cake"
                   src={MAP_EMBED}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
@@ -1208,73 +1211,59 @@ function App() {
 
       </main>
 
-      {/* ==================================
-          FOOTER
-      ================================== */}
+      {/* =================================
+          09. FOOTER
+      ================================= */}
 
-      <footer
-        id="kontak"
-        className="footer"
-      >
+      <footer id="kontak" className="footer">
 
-        <div className="container footer-grid">
+        <div className="container footer-main">
 
-          <div className="footer-brand">
+          <div className="footer-brand-new">
 
             <img
               src={logo}
               alt="Melajo Cake"
             />
 
-            <h3>Melajo Cake</h3>
+            <div>
+
+              <h3>Melajo Cake</h3>
+
+              <small>
+                WARISAN RASA MELAYU
+              </small>
+
+            </div>
+
+          </div>
+
+          <div className="footer-description">
 
             <p>
-              Menyajikan kehangatan rasa
-              tradisional Melayu dalam tampilan
-              yang cantik dan modern.
+              Menghadirkan kehangatan cita rasa
+              tradisional Melayu dalam setiap sajian.
             </p>
 
-          </div>
-
-          <div>
-
-            <h4>Navigasi</h4>
-
-            {navigation.map((item) => (
-
-              <a
-                key={item.href}
-                href={item.href}
-              >
-
-                {item.label}
-
-              </a>
-
-            ))}
-
-          </div>
-
-          <div>
-
-            <h4>Hubungi Kami</h4>
-
             <a
-              className="footer-contact"
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
 
-              <MapPin size={19} />
+              <MapPin size={17} />
 
-              <span>{ADDRESS}</span>
+              {ADDRESS}
 
             </a>
 
+          </div>
+
+          <div className="footer-socials">
+
             <button
               type="button"
-              className="footer-button"
+              aria-label="Hubungi melalui WhatsApp"
               onClick={() =>
                 openWhatsApp(
                   'Halo Melajo Cake, saya ingin bertanya.'
@@ -1282,19 +1271,29 @@ function App() {
               }
             >
 
-              <MessageCircle size={17} />
-
-              WhatsApp
+              <MessageCircle size={22} />
 
             </button>
 
-            <span className="footer-contact">
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Lokasi Melajo Cake"
+            >
 
-              <Instagram size={17} />
+              <MapPin size={22} />
 
-              Melajo Cake
+            </a>
 
-            </span>
+            <a
+              href="#menu"
+              aria-label="Lihat foto produk"
+            >
+
+              <Camera size={22} />
+
+            </a>
 
           </div>
 
@@ -1317,14 +1316,12 @@ function App() {
 
       </footer>
 
-      {/* ==================================
-          FLOATING WHATSAPP
-      ================================== */}
+      {/* FLOATING WHATSAPP */}
 
       <button
         type="button"
         className="floating-whatsapp"
-        aria-label="Hubungi Melajo Cake melalui WhatsApp"
+        aria-label="Hubungi Melajo Cake"
         onClick={() =>
           openWhatsApp(
             'Halo Melajo Cake, saya ingin bertanya.'
@@ -1336,9 +1333,7 @@ function App() {
 
       </button>
 
-      {/* ==================================
-          VIRTUAL HOST
-      ================================== */}
+      {/* VIRTUAL HOST — JANGAN DIHAPUS */}
 
       <VirtualHost />
 
