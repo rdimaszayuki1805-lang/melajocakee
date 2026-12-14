@@ -38,7 +38,7 @@ import './App.css'
 // ==========================================
 
 // Masukkan kembali nomor WhatsApp asli
-const WHATSAPP_NUMBER = ''
+const WHATSAPP_NUMBER = '6282288486643'
 
 const ADDRESS =
   'Jl. Akasia Ujung, Pangkalan Kerinci, Pelalawan, Riau, Indonesia'
