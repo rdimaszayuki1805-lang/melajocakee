@@ -86,7 +86,7 @@ const products = [
   },
   {
     id: 4,
-    name: 'Bolu B',
+    name: 'Bolu Brownis',
     category: 'Cake Collection',
     price: 40000,
     image: brImg,
